@@ -35,7 +35,7 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 # Kernel
 TARGET_NO_KERNEL := true
 BOARD_RAMDISK_USE_LZ4 := true
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+TARGET_PREBUILT_DTB := device/transsion/mt6789-common/prebuilt/dtb.img
 
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_KERNEL_BASE := 0x3fff8000
