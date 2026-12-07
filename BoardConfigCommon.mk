@@ -58,6 +58,9 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
+# === ГЛАВНОЕ ИСПРАВЛЕНИЕ: Берем стоковый ramdisk ===
+BOARD_PREBUILT_VENDOR_RAMDISK := $(DEVICE_PATH)/prebuilt/vendor_ramdisk
+
 # AVB
 BOARD_AVB_ENABLE := true
 
@@ -121,22 +124,11 @@ PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
-# Debug (убрано для экономии места)
-# TARGET_USES_LOGD := true
-# TWRP_INCLUDE_LOGCAT := true
-# TARGET_RECOVERY_DEVICE_MODULES += debuggerd
-# RECOVERY_BINARY_SOURCE_FILES += $(TARGET_OUT_EXECUTABLES)/debuggerd
-# TARGET_RECOVERY_DEVICE_MODULES += strace
-# RECOVERY_BINARY_SOURCE_FILES += $(TARGET_OUT_EXECUTABLES)/strace
-
-# Fastbootd (убрано для экономии места)
-# TW_INCLUDE_FASTBOOTD := true
-
 # TWRP Configs
 TW_DEFAULT_BRIGHTNESS := 80
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_LPDUMP := true
-TW_EXTRA_LANGUAGES := false  # Отключаем лишние языки для уменьшения размера
+TW_EXTRA_LANGUAGES := false
 TW_FRAMERATE := 120
 TW_THEME := portrait_hdpi
 TARGET_USES_MKE2FS := true
