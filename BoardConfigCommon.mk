@@ -58,8 +58,8 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
-# === ГЛАВНОЕ ИСПРАВЛЕНИЕ: Берем стоковый ramdisk ===
-BOARD_PREBUILT_VENDOR_RAMDISK := $(DEVICE_PATH)/prebuilt/vendor_ramdisk
+# === ГЛАВНОЕ ИСПРАВЛЕНИЕ: Берем стоковый ramdisk (с расширением .cpio) ===
+BOARD_PREBUILT_VENDOR_RAMDISK := $(DEVICE_PATH)/prebuilt/ramdisk.cpio
 
 # AVB
 BOARD_AVB_ENABLE := true
